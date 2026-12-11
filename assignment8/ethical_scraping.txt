@@ -1,0 +1,25 @@
+Task 5 - Wikipedia robots.txt
+
+1. Which sections are restricted?
+
+For all bots (User-agent: *) Wikipedia blocks /w/ and /api/ (the scripts and
+API behind the site), /trap/, and the Special: pages such as search. It also
+blocks a long list of internal admin and discussion pages in different
+languages, e.g. Articles for deletion, Requests for adminship and the various
+noticeboards. Normal article pages are fine to crawl.
+
+2. Are there rules for specific user agents?
+
+Yes. A lot of named bots are banned from the whole site (Disallow: /), mainly
+ones that copy entire sites or hit the servers too fast, e.g. HTTrack,
+WebCopier, wget and MJ12bot. A couple of Wikipedia's own bots are allowed
+everywhere, and SemrushBot is allowed but has to wait 5 seconds between
+requests (Crawl-delay: 5).
+
+3. Why use robots.txt?
+
+It lets a site owner tell bots which parts of the site they can and can't
+visit, so the servers don't get overloaded and pages like searches and admin
+discussions stay out of automated traffic. Nothing actually forces a scraper
+to obey it, so following it is down to the scraper being responsible, which
+is what makes it part of ethical scraping.
