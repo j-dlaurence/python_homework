@@ -1,0 +1,37 @@
+Assignment 8 - Challenges and how I resolved them
+
+1. The OWASP Top 10 page had changed.
+The assignment points to https://owasp.org/www-project-top-ten/, but that page now redirects to a
+redesigned project page (https://owasp.org/projects/top-ten) that no longer lists the ten risks. It
+only links to the current release, the OWASP Top 10:2025. Inspecting the pages in the browser
+developer tools showed the list is on https://owasp.org/Top10/2025/ as an <ol> straight after an
+<h3> titled "Top 10:2025 List". My script still starts at the page named in the assignment, finds
+the "OWASP Top 10 2025" link, follows it (pausing 2 seconds between the two requests), and then
+uses the XPath //h3[contains(., 'Top 10:2025 List')]/following-sibling::ol[1]//a to collect the
+ten links. If the link cannot be found it falls back to the known list URL. This was a practical
+example of the "frailty" the lesson describes - a scraper built for the old layout would have
+found nothing.
+
+2. The redesigned project page is built with JavaScript.
+The release link is added to the page by scripts after it loads, so find_element() could run
+before the link exists. I used WebDriverWait with expected_conditions.presence_of_element_located
+to wait up to 10 seconds for it instead of failing straight away.
+
+3. The same links appear twice on the OWASP 2025 page.
+The ten risks are listed both in the side navigation menu and in the main content. Searching for
+every link starting with "A0" would have returned 20 results. Anchoring the XPath on the "Top 10:2025
+List" heading and its following sibling <ol> returns exactly the ten main-content links.
+
+4. Book titles are truncated on Books to Scrape.
+The visible text of each title is cut short (e.g. "A Light in the ..."). The full title is held
+in the title attribute of the <a> inside the <h3>, so I used get_attribute('title').
+
+5. The star rating is not text.
+The rating is part of the class name (class="star-rating Three"). I read the class attribute
+and removed "star-rating" to leave the rating word.
+
+6. Where the output files are written.
+Running the scripts from a different terminal folder would put the CSV/JSON files in the wrong
+place. I used Path(__file__).resolve().parent so the files always land in the assignment8 folder.
+I also wrote the JSON with encoding="utf-8" and ensure_ascii=False so the pound sign in the
+prices is saved correctly on Windows.
